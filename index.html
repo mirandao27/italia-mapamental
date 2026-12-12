@@ -399,16 +399,7 @@ footer a{color:#ddd;margin:0 8px}
   </div>
 </section>
 
-<!-- TESTIMONIANZE -->
-<section>
-  <div class="container">
-    <span class="section-tag">Testimonianze</span>
-    <h2 class="section-title">Cosa dicono gli studenti</h2>
-    <p class="section-sub">Chi parte da zero, chi studia in treno, chi ha stampato tutto e appeso al frigo: storie di chi ha ripreso a studiare con una mappa alla volta.</p>
-    <div class="t-carousel"><div class="t-track" id="tTrack"><div class="t-group" id="tGroup"></div></div></div>
-    <p class="t-note">Testimonianze e foto illustrative, da sostituire con i feedback reali dei tuoi studenti prima della pubblicazione.</p>
-  </div>
-</section>
+
 
 <!-- BONUS -->
 <section class="section--cream">
@@ -541,26 +532,7 @@ const BONUS=[
  {img:"assets/bonus_4.jpg",k:"Risolve: in Messico o in Argentina non capisci metà delle parole.",c:"¿Vos?",bg:"linear-gradient(135deg,#7b5cd6,#4a2fa3)",t:"Spagna vs America Latina",s:"🌎 Capire tutti gli accenti",d:"Vosotros e ustedes, coger e agarrar, coche e carro: le differenze che servono per capire tutti."},
  {img:"assets/bonus_5.jpg",k:"Risolve: apri il kit e non sai da dove cominciare.",c:"90",bg:"linear-gradient(135deg,#e0a800,#b07b00)",t:"Percorso di 90 Giorni",s:"📅 Piano di studio giornaliero",d:"Sai esattamente quale mappa studiare ogni giorno per arrivare dall'A1 all'A2 senza perderti."}
 ];
-const TESTIMONIALS=[
- {key:"giulia",img:"assets/ugc/02_mostrando_folha.jpg",pos:"center 20%",chip:"Le mappe a casa",alt:"Giulia mostra la mappa dei falsi amici",stars:5,
-  text:"«Ho stampato le mappe e le ho appese al frigo. In due settimane ho smesso di dire «estoy embarazada» quando sono solo imbarazzata.»",
-  name:"Giulia M.",meta:"29 anni · Bologna · Kit Completo",likes:47,dislikes:1},
- {key:"marco",img:"assets/ugc/05_trem.jpg",pos:"center 45%",chip:"In viaggio",alt:"Kit aperto sul tavolino del treno durante un viaggio",stars:5,
-  text:"«Parto per Valencia a marzo. Ho ripassato la mappa «De viaje» proprio in treno: per la prima volta non ho avuto paura di chiedere indicazioni.»",
-  name:"Marco T.",meta:"34 anni · Milano · Kit Completo",likes:38,dislikes:0},
- {key:"andrea",img:"assets/ugc/04_estudante.jpg",pos:"center 40%",chip:"Mini esercizio",alt:"Studente che compila il mini esercizio della mappa SER y ESTAR",stars:5,
-  text:"«SER e ESTAR mi bloccavano da anni. Con la mappa dei due verbi e il mini esercizio ho capito la differenza in un pomeriggio.»",
-  name:"Andrea P.",meta:"27 anni · Torino · Piano Base",likes:52,dislikes:2},
- {key:"chiara",img:"assets/ugc/06_geladeira.jpg",pos:"center 30%",chip:"Sul frigo",alt:"Mappe appese al frigorifero, tra cui quella del ristorante",stars:5,
-  text:"«La sera prima di una cena fuori rileggo la mappa «En el restaurante». A Siviglia ho ordinato, chiesto il conto e fatto una battuta con il cameriere.»",
-  name:"Chiara B.",meta:"25 anni · Padova · Kit Completo",likes:29,dislikes:0},
- {key:"francesca",img:"assets/ugc/08_cafe_fichario.jpg",pos:"center 50%",chip:"Pausa pranzo",alt:"Raccoglitore con le mappe aperto al tavolino di un bar",stars:5,
-  text:"«Il raccoglitore sta in borsa. In pausa pranzo apro una mappa, faccio il mini esercizio e in tre minuti ho ripassato. È l'unico metodo che sono riuscita a mantenere.»",
-  name:"Francesca R.",meta:"38 anni · Firenze · Kit Completo",likes:41,dislikes:1},
- {key:"davide",img:"assets/ugc/01_mesa.jpg",pos:"center 45%",chip:"Colazione",alt:"Mappe stampate sul tavolo della cucina accanto al caffè",stars:5,
-  text:"«Quando ho letto «burro = asino» ho riso da solo in cucina. Ma quella parola non l'ho più sbagliata, e nemmeno «salir», «largo» e «aceite».»",
-  name:"Davide C.",meta:"31 anni · Napoli · Piano Base",likes:34,dislikes:0}
-];
+const TESTIMONIALS=[];
 
 const THUMB_UP='M1 21h4V9H1v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z';
 const THUMB_DOWN='M15 3H6c-.83 0-1.54.5-1.84 1.22l-3.02 7.05c-.09.23-.14.47-.14.73v2c0 1.1.9 2 2 2h6.31l-.95 4.57-.03.32c0 .41.17.79.44 1.06L9.83 23l6.59-6.59c.36-.36.58-.86.58-1.41V5c0-1.1-.9-2-2-2zm4 0v12h4V3h-4z';
@@ -628,10 +600,8 @@ const FAQ=[
 ];
 
 function cloneGroup(trackId,groupId){const t=document.getElementById(trackId),g=document.getElementById(groupId);const c=g.cloneNode(true);c.removeAttribute('id');c.setAttribute('aria-hidden','true');c.querySelectorAll('button,a').forEach(el=>el.setAttribute('tabindex','-1'));t.appendChild(c);}
-renderTestimonials();
 cloneGroup('previewTrack','previewGroup');
-cloneGroup('tTrack','tGroup');
-syncReactions();
+if(document.getElementById('tGroup')){renderTestimonials();cloneGroup('tTrack','tGroup');syncReactions();}
 
 (function(){
   const box=document.getElementById('previewCarousel'),track=document.getElementById('previewTrack');
@@ -697,19 +667,8 @@ document.querySelectorAll('.faq-item').forEach(it=>it.querySelector('.faq-trigge
    ⚠️ I nomi sotto sono ESEMPI. Per non fare pubblicità ingannevole,
    sostituisci con vendite reali: window.AtlanteProof.show("Ana","Roma","Kit Completo","€ 19,90")
    collegato al webhook del tuo checkout. */
-const PURCHASE_CFG={firstDelay:9000,gapMin:9000,gapMax:20000,visible:5200,maxShows:5,maxClose:2};
-const PURCHASES=[
- {name:"Marta G.",city:"Verona",product:"Kit Completo",price:"€ 19,90",time:"1 minuto fa"},
- {name:"Luca B.",city:"Roma",product:"Kit Completo",price:"€ 19,90",time:"2 minuti fa"},
- {name:"Sara P.",city:"Bari",product:"Piano Base",price:"€ 9,90",time:"4 minuti fa"},
- {name:"Elena R.",city:"Torino",product:"Kit Completo",price:"€ 19,90",time:"1 minuto fa"},
- {name:"Francesca C.",city:"Napoli",product:"Kit Completo",price:"€ 19,90",time:"3 minuti fa"},
- {name:"Davide M.",city:"Bologna",product:"Piano Base",price:"€ 9,90",time:"6 minuti fa"},
- {name:"Giulia S.",city:"Milano",product:"Kit Completo",price:"€ 19,90",time:"2 minuti fa"},
- {name:"Paolo V.",city:"Firenze",product:"Kit Completo",price:"€ 19,90",time:"5 minuti fa"},
- {name:"Chiara N.",city:"Padova",product:"Piano Base",price:"€ 9,90",time:"3 minuti fa"},
- {name:"Roberto F.",city:"Genova",product:"Kit Completo",price:"€ 19,90",time:"7 minuti fa"}
-];
+const PURCHASE_CFG={firstDelay:9000,gapMin:9000,gapMax:20000,visible:5200,maxShows:0,maxClose:2};
+const PURCHASES=[]; /* solo vendite reali, via window.AtlanteProof.show(...) */
 
 (function(){
   const el=document.getElementById('ptToast');
